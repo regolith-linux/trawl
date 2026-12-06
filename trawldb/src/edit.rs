@@ -80,7 +80,7 @@ fn entry_name(line: &[u8]) -> Option<&[u8]> {
 
 // Local equivalents of `<[u8]>::trim_ascii_start` / `trim_ascii`, which are
 // only stable since Rust 1.80; Ubuntu jammy and noble ship rustc 1.75.
-fn trim_ascii_start(s: &[u8]) -> &[u8] {
+pub(crate) fn trim_ascii_start(s: &[u8]) -> &[u8] {
     let n = s.iter().take_while(|b| b.is_ascii_whitespace()).count();
     &s[n..]
 }
