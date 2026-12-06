@@ -106,13 +106,20 @@ pub fn restore_ucns(text: &str, marker: Option<&str>) -> String {
     }
 }
 
+/// Local equivalent of `<[u8]>::trim_ascii_start`, which is only stable since
+/// Rust 1.80; Ubuntu jammy and noble ship rustc 1.75.
+fn trim_ascii_start(s: &[u8]) -> &[u8] {
+    let n = s.iter().take_while(|b| b.is_ascii_whitespace()).count();
+    &s[n..]
+}
+
 /// An include directive (`#include`, `#include_next`, `#import`, `#embed`)
 fn is_include(line: &[u8]) -> bool {
-    let rest = line.trim_ascii_start();
+    let rest = trim_ascii_start(line);
     let Some(rest) = rest.strip_prefix(b"#") else {
         return false;
     };
-    let rest = rest.trim_ascii_start();
+    let rest = trim_ascii_start(rest);
     [&b"include"[..], b"import", b"embed"]
         .iter()
         .any(|word| rest.starts_with(word))
