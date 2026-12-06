@@ -17,6 +17,7 @@ pub trait ResourceManager {
     fn merge_text(&self, text: &str) -> Result<()>;
     fn query(&self, q: &str) -> Result<String>;
     fn get_resource(&self, key: &str) -> Result<String>;
+    fn lookup_resource(&self, key: &str) -> Result<(bool, String)>;
     fn set_resource(&self, key: String, value: String) -> Result<()>;
     fn add_resource(&self, key: String, value: String) -> Result<()>;
     fn remove_one(&self, key: &str) -> Result<()>;
