@@ -4,6 +4,7 @@
 //! depend on: the user's `\U` sequences are kept as written, the
 //! preprocessor's own universal character names become characters again.
 
+use crate::edit::trim_ascii_start;
 use std::{
     io::Write,
     path::Path,
@@ -97,11 +98,11 @@ pub fn restore_ucns(text: &str, marker: Option<&str>) -> String {
 
 /// An include directive (`#include`, `#include_next`, `#import`, `#embed`)
 fn is_include(line: &[u8]) -> bool {
-    let rest = line.trim_ascii_start();
+    let rest = trim_ascii_start(line);
     let Some(rest) = rest.strip_prefix(b"#") else {
         return false;
     };
-    let rest = rest.trim_ascii_start();
+    let rest = trim_ascii_start(rest);
     [&b"include"[..], b"import", b"embed"]
         .iter()
         .any(|word| rest.starts_with(word))

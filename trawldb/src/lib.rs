@@ -8,7 +8,7 @@ use std::{
     error::Error,
     fs::{self, File},
     io::{Read, Write},
-    path::{self as stdpath, Path},
+    path::Path,
     process::Stdio,
 };
 use zbus::{
@@ -74,7 +74,14 @@ impl<'a> Client<'a> {
 
     /// Makes a path absolute without resolving symlinks
     fn get_absolute_path(relative_path: &str) -> Result<String, Box<dyn Error>> {
-        let path_buf = stdpath::absolute(relative_path)?;
+        // Not `std::path::absolute`, which is only stable since Rust 1.79;
+        // Ubuntu jammy and noble ship rustc 1.75.
+        let path = Path::new(relative_path);
+        let path_buf = if path.is_absolute() {
+            path.to_path_buf()
+        } else {
+            std::env::current_dir()?.join(path)
+        };
         let abs = path_buf
             .to_str()
             .ok_or("Failed to get absolute path: UTF-8 conversion failed")?
