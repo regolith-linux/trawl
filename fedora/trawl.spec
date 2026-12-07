@@ -12,6 +12,7 @@ Source0:        %{name}-%{version}.tar.gz
 BuildRequires:  make
 BuildRequires:  cargo
 BuildRequires:  rust
+BuildRequires:  systemd-rpm-macros
 BuildRequires:  pkgconfig(glib-2.0)
 BuildRequires:  meson
 
@@ -20,6 +21,7 @@ Configuration Manager daemon for trawl
 
 %package -n trawld
 Summary:        Configuration Manager daemon for trawl
+%{?systemd_requires}
 Requires:       cpp
 
 %description -n trawld
@@ -27,14 +29,14 @@ Configuration Manager daemon for trawl
 
 %package -n trawldb
 Summary:        A CLI for managing trawl resources
-Requires:       trawld
+Requires:       trawld = %{version}-%{release}
 
 %description -n trawldb
 A CLI for managing trawl resources
 
 %package -n trawlcat
 Summary:        A CLI for fetching value of trawl resource while omitting surrounding quotes
-Requires:       trawld
+Requires:       trawld = %{version}-%{release}
 Provides:       regolith-resource-loader
 
 %description -n trawlcat
@@ -50,6 +52,15 @@ A CLI for fetching value of trawl resource while omitting surrounding quotes
 %install
 %make_install -f fedora/Makefile PREFIX=%{_prefix} LIBDIR=%{_libdir} SYSCONFDIR=%{_sysconfdir}
 
+%post -n trawld
+%systemd_user_post trawld.service
+
+%preun -n trawld
+%systemd_user_preun trawld.service
+
+%postun -n trawld
+%systemd_user_postun trawld.service
+
 %files -n trawld
 /usr/bin/trawld
 /usr/lib/systemd/user/trawld.service
@@ -61,5 +72,5 @@ A CLI for fetching value of trawl resource while omitting surrounding quotes
 /usr/bin/trawlcat
 
 %changelog
-* Fri Nov 20 2026 Joseph Moon <joemoonmeta@meta.com> - 0.3.1-1
+* Sun Dec 06 2026 Joseph Moon <joemoonmeta@meta.com> - 0.3.1-1
 - Initial Fedora packaging generated from debian/ (Regolith Fedora POC)
