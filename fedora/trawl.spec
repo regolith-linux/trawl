@@ -49,6 +49,9 @@ A CLI for fetching value of trawl resource while omitting surrounding quotes
 %set_build_flags
 %make_build -f fedora/Makefile build
 
+%check
+make -f fedora/Makefile check
+
 %install
 %make_install -f fedora/Makefile PREFIX=%{_prefix} LIBDIR=%{_libdir} SYSCONFDIR=%{_sysconfdir}
 
@@ -72,5 +75,5 @@ A CLI for fetching value of trawl resource while omitting surrounding quotes
 /usr/bin/trawlcat
 
 %changelog
-* Sun Dec 06 2026 Joseph Moon <joemoonmeta@meta.com> - 0.3.1-1
+* Mon Dec 07 2026 Joseph Moon <joemoonmeta@meta.com> - 0.3.1-1
 - Initial Fedora packaging generated from debian/ (Regolith Fedora POC)
