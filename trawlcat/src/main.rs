@@ -1,19 +1,17 @@
+use clap::Parser;
 use std::error::Error;
-use clap::{Parser, AppSettings};
 use trawlcat::rescat;
 
 #[derive(Parser)]
-#[clap(author, version, about, setting(AppSettings::ArgRequiredElseHelp))]
+#[command(author, version, about, arg_required_else_help = true)]
 struct Args {
-
     /// resource name
-    #[clap(value_parser, required=true, index=1)]
+    #[arg(required = true, index = 1)]
     name: String,
 
     /// default value for resource
-    #[clap(value_parser, index=2)]
-    default: Option<String>
-
+    #[arg(index = 2)]
+    default: Option<String>,
 }
 
 #[tokio::main]
