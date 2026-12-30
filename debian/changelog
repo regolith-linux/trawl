@@ -1,3 +1,30 @@
+trawl (0.4.0) jammy; urgency=medium
+
+  [ rego-port-bot ]
+  * fix(trawld): keep answering while a resource file is read
+  * fix(trawld): report file errors to the D-Bus caller
+  * fix(trawld): read resource files as bytes, like xrdb
+  * feat(trawldb): read resources from stdin and pipes, like xrdb
+  * fix: read resource files like xrdb and Xlib
+  * fix(trawlcat): tell empty resources from missing ones, strip quotes like xrescat
+  * fix(trawlcat): require the workspace trawldb at 0.3.1
+  * feat(trawld): restore the resources after a restart
+  * fix(tests): keep the restart tests' bus socket in TMPDIR itself
+
+  [ Ken Gilmer ]
+  * fix: build with rustc 1.75 again (Ubuntu jammy and noble)
+
+  [ Joseph Moon ]
+  * fedora: add generated Makefile with DESTDIR-aware install targets
+  * fedora: add generated RPM spec and COPR build entry point
+  * fedora: build with Packit (PR checks, unstable on push, testing on release)
+
+  [ Carlos Fernandez ]
+  * fedora: trawld user unit scriptlets; trawldb and trawlcat require trawld of the same build
+  * fedora: run the crates' tests in %check, offline against the vendored crates
+
+ -- Regolith Linux <regolith.linux@gmail.com>  Wed, 30 Dec 2026 08:39:59 -0800
+
 trawl (0.3.1) jammy; urgency=medium
 
   [ rego-port-bot ]
